@@ -102,7 +102,7 @@ class Technique:
         Some files must be excluded from the initial policies since they can not
         properly be applied.
         """
-        blacklist = ["common/1.0/reporting-http.cf", "rudder-system-directives.cf", "common/1.0/rudder-parameters.cf"]
+        blacklist = ["common/1.0/reporting-http.cf", "rudder-system-directives.cf"]
         bundle_files = []
         for file in self.files + self.templates:
             bundle_file = "{technique_name}/1.0/{file_path}".format(
