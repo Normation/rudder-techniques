@@ -1,4 +1,4 @@
-${rudder_parameters.rudder_file_edit_header}
+${node.properties[rudder_file_edit_header]}
 
 [${configure_zypper_repos.zypper_name}]
 name=${configure_zypper_repos.zypper_name}
