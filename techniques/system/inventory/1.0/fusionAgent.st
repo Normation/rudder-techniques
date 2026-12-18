@@ -78,7 +78,7 @@ bundle agent doInventory_always
       "force_inventory" expression => fileexists("${g.rudder_base}/etc/force_inventory"),
                              scope => "namespace";
     initial_promises::
-      # this is slighly convoluted because file_older_than is not yet available
+      # this is slightly convoluted because file_older_than is not yet available
       "initial_delay" expression => isnewerthan("${flag_file}.ref", "${flag_file}");
 
     uuid_successfully_downloaded::
