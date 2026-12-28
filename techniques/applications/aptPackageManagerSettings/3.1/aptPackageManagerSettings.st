@@ -215,7 +215,11 @@ bundle agent check_apt_settings
       "any" usebundle => rudder_common_report("aptPackageManagerSettings", "result_repaired", "&TRACKINGKEY&", "aptPackageManagerSettings", "None", "Some APT settings were reset");
 
       # Clear package caches, same class as for repaired reporting
+      # Used by package promises based on package_method (legacy)
       "force_package_list_update" usebundle => file_remove("/var/rudder/cfengine-community/state/software_update_timestamp_apt-get");
+      # Used by package promises based on package_module: when this database is missing,
+      # the agent runs an "apt-get update" before the next package installation or upgrade
+      "force_package_module_updates_update" usebundle => file_remove("/var/rudder/cfengine-community/state/packages_updates_apt_get.lmdb");
 
 
 
